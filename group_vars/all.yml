@@ -1,0 +1,8 @@
+---
+core_services:
+  - nginx
+  - cron
+  - rsyslog
+
+demo_dir: /opt/demo-infra
+demo_file: /opt/demo-infra/infos.txt

@@ -1,0 +1,26 @@
+- name: Configurer nginx
+  hosts: managed
+  become: true
+  tasks:
+    - name: Installer nginx
+      ansible.builtin.apt:
+         name: nginx
+         state: present
+    - name: Configurer le premier fichier
+      ansible.builtin.copy:
+         content: "server_tokens off;\n"
+         dest: /etc/nginx/conf.d/tokens.conf
+         mode: '0644'
+      notify: Redemarrer nginx
+    - name: Configurer le second fichier
+      ansible.builtin.copy:
+         content: "keepalive_timeout 30;\n"
+         dest: /etc/nginx/conf.d/timeout.conf
+         mode: '0644'
+      notify: Redemarrer nginx
+
+  handlers:
+    - name: Redemarrer nginx
+      ansible.builtin.service:
+         name: nginx
+         state: restarted

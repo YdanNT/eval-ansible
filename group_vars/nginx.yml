@@ -1,0 +1,9 @@
+---
+
+nginx_listen_port: 81
+nginx_server_name: "EVAL.LOCAL"
+nginx_doc_root: "/var/www/html"
+nginx_log_acces: true
+nginx_locations:
+  - "/"
+  - "/statut"

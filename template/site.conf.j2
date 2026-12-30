@@ -1,0 +1,15 @@
+server {
+    listen {{ nginx_port | default(81) }};
+    server_name {{ nginx_server_name | lower }};
+    
+{% if nginx_access_log_enable %}
+    access_log /var/log/nginx/{{ inventory_hostname }}_acces_log;
+{% else %}
+    acces_log off;
+{% endif %}
+
+{% for loc in nginx_allowed_location %}
+    location {{ location }} { return 200 "OK"; }
+
+{% endfor %}
+}

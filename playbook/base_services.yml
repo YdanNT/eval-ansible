@@ -1,0 +1,42 @@
+---
+- name: Installer et activer Nginx, cron, rsyslog
+  hosts: managed
+  become: true
+  tasks:
+    - name: Actualiser les paquets
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Installer nginx, cron, rsyslog
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ core_services }}"
+
+    - name: Demarrer et activer les trois services
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: "{{ core_services }}"
+
+    - name: Creer le repertoire de demo
+      ansible.builtin.file:
+        path: "{{ demo_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Creer le fichier de demo
+      ansible.builtin.copy:
+        dest: "{{ demo_file }}"
+        owner: root
+        group: root
+        mode: "0644"
+        content: "{{ ansible_facts['distribution'] }} {{ inventory_hostname }}"
+
+    - name: Afficher l'information systeme non sensible
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} - {{ ansible_facts['distribution'] }}"

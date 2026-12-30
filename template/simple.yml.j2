@@ -1,0 +1,8 @@
+- name: Installer un paquet
+  hosts: {{ hosts | tojson }}
+  become: true
+  tasks:
+    - name: Installer le paquet
+      ansible.builtin.package:
+        name: {{ package | tojson }} 
+        state: present
